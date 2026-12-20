@@ -135,11 +135,10 @@ export const COPY = [
     from: 'Only your name and email are needed to start. Project details are optional; the form prepares an email for you to review and send.',
     to: 'Please provide your name and email. Project details and deadlines are optional.',
   },
-  {
-    id: 'contact.submit', stage: 'action',
-    from: 'Send scoring inquiry',
-    to: 'Get my written quote',
-  },
+  /* contact.submit: the "Get my written quote" button label was retired on
+     2026-12-20 as a direct-response hook. The shipped button goes back to the
+     React bundle's own "Send scoring inquiry" wording; the reverse pass in
+     normalizeStaticCopy unwinds snapshots that still carry the hook. */
 ];
 
 /* ------------------------------------------------------------------------- */
@@ -150,23 +149,28 @@ const CTA = (href, label, primary = false) =>
   `<a class="zp-fn-btn${primary ? '' : ' zp-fn-btn--ghost'}" href="${href}">${label}</a>`;
 
 /**
- * Opening "obsession" manifesto (2026-10-27; tightened the same day).
- * Owner decision: run the hook hot and lean. The first pass grounded each
- * mechanism in peer-reviewed citations and a "Sources & method" honesty note;
- * the owner felt that read as an academic explainer and diluted the sell, so
- * the research links, hedged pop-science claims and the disclaimer were
- * removed. The three mechanisms are now confident, visceral, outcome-first
- * marketing claims. The opening rejection figure stays verbatim at the
- * owner's request; they will add their own disclaimer and/or long-form pieces
- * on sound, technique and the psychology of horror themselves, later.
- * The `++`/`**` emphasis from the brief is rendered as <strong>.
+ * Opening "obsession" manifesto (2026-10-27; tightened the same day;
+ * de-salesified 2026-12-20).
+ *
+ * Owner decision (2026-12-20): the section keeps its persuasion structure and
+ * its fear-research material - the obsession question, the neurobiology /
+ * auditory-pareidolia study line, the Hereditary/Lighthouse/Annihilation hum
+ * test and the "acoustic scar" bridge - but drops the direct-response
+ * packaging around it. Concretely:
+ *   - the unsourced "87% ... rejected within the first 600 seconds" figure is
+ *     gone; the obsession question itself now carries the heading, so no
+ *     statistic is asserted anywhere on the page;
+ *   - the em-dash construction in the hum test is gone (site copy ships
+ *     without em dashes);
+ *   - the "Hear it in 30 original cues" button under the listening archive is
+ *     gone; the archive itself is the next thing on the page.
  */
 const OBSESSION_INNER = `
 <div class="zp-fn-shell">
-  <h2 class="zp-fn-claim" id="zp-obsession-h">87% of independent psychological horror, folk dread, atmospheric dramas, and experimental thrillers get rejected by <strong>Sundance</strong>, <strong>SXSW</strong>, <strong>TIFF, and A24/NEON acquisitions</strong> within the first 600 seconds.</h2>
-  <p class="zp-fn-quest">I became obsessed with a single question: why do certain frequencies make our bodies prepare to die?</p>
-  <p class="zp-fn-lead zp-fn-study">I started studying neurobiology, weaponized sonic warfare, animal distress frequencies, and auditory pareidolia (how the human brain hallucinates voices in random frequencies).</p>
-  <p class="zp-fn-lead">Quick&#8212;hum the terrifying clicking motif from <em>Hereditary</em>, the nauseating horn from <em>The Lighthouse</em>, or the descending siren of <em>Annihilation</em>.</p>
+  <h2 class="zp-fn-claim" id="zp-obsession-h">Why do certain frequencies make our bodies prepare to die?</h2>
+  <p class="zp-fn-quest">I became obsessed with that question.</p>
+  <p class="zp-fn-lead zp-fn-study">So I started studying neurobiology, weaponized sonic warfare, animal distress frequencies, and auditory pareidolia (how the human brain hallucinates voices in random frequencies).</p>
+  <p class="zp-fn-lead">Hum the terrifying clicking motif from <em>Hereditary</em>, the nauseating horn from <em>The Lighthouse</em>, or the descending siren of <em>Annihilation</em>.</p>
   <p class="zp-fn-bridge">Now ask yourself: does your project have a signature acoustic scar that audiences emotionally will feel in their gut?</p>
   <section class="zp-listening" aria-labelledby="zp-listening-title">
     <div class="zp-index-terminal-bar" aria-hidden="true"><span>ZP:// AUDIO ARCHIVE <b> / </b> EMOTIONAL INDEX</span><span class="zp-index-online"><i></i> SIGNAL OPEN</span></div>
@@ -248,7 +252,6 @@ const OBSESSION_INNER = `
     </div>
     <div class="zp-listening-foot" aria-hidden="true"><span>Sound / emotion / memory</span><span>End of selection &nbsp; +</span></div>
   </section>
-  <div class="zp-fn-actions">${CTA('#showreel', 'Hear it in 30 original cues', true)}</div>
 </div>`;
 
 /**
@@ -259,16 +262,22 @@ const OBSESSION_INNER = `
  * the stray `beginning.it` link artifact and stray quotation marks were
  * removed, film titles italicised, and "Q3/Q4" became "Q4" (the brief landed
  * on 2026-10-29, after Q3 had ended). Wording is otherwise the owner's,
- * including the four-features-a-year cap, the three remaining Q4 slots and
- * the 72-hour personal reply - update or retire the slot count here when it
- * changes, because this module is the only place it is published.
+ * including the four-features-a-year cap and the 72-hour personal reply -
+ * this module is the only place either is published.
+ *
+ * Owner edits applied 2026-12-20 (de-salesify pass): the scarcity line
+ * ("As of this writing, three slots remain for Q4") is retired, the funnel
+ * kicker drops "Before you commit", and the pricing / remote-collaboration
+ * answers are rewritten in plain language to remove stock agency phrasing
+ * ("custom-built", "financial reality", "borderless", "zero logistical
+ * friction"). The seven questions themselves are unchanged.
  * Native <details> accordions, exactly like /faq: no JS, readable without
  * hydration. No FAQPage schema is added for the homepage; /faq stays the
  * canonical 35-question FAQ and this section links onward to it.
  */
 const OBJECTIONS_INNER = `
 <div class="zp-fn-shell">
-  <p class="zp-fn-kicker">FAQ · Before you commit</p>
+  <p class="zp-fn-kicker">FAQ</p>
   <h2 class="zp-fn-h2" id="zp-objections-h">What filmmakers ask before the first cue</h2>
   <p class="zp-fn-lead">Timing, budget, fit, availability and pricing, answered plainly and in the open. The full detail on process, rights and delivery lives in the complete FAQ.</p>
   <div class="zp-fn-faq">
@@ -282,7 +291,7 @@ const OBJECTIONS_INNER = `
     </details>
     <details class="zp-fn-item">
       <summary><span class="zp-fn-qno" aria-hidden="true">03</span><span class="zp-fn-q">How do I know you’ll actually be available for my timeline?</span><span class="zp-fn-mark" aria-hidden="true"></span></summary>
-      <div class="zp-fn-a"><p>I take on no more than four feature engagements per year. As of this writing, three slots remain for Q4. Every email is answered personally within 72 hours, even when the answer is no.</p></div>
+      <div class="zp-fn-a"><p>I take on no more than four feature engagements per year. Every email is answered personally within 72 hours, even when the answer is no.</p></div>
     </details>
     <details class="zp-fn-item">
       <summary><span class="zp-fn-qno" aria-hidden="true">04</span><span class="zp-fn-q">What kinds of projects are you the best fit for?</span><span class="zp-fn-mark" aria-hidden="true"></span></summary>
@@ -290,15 +299,15 @@ const OBJECTIONS_INNER = `
     </details>
     <details class="zp-fn-item">
       <summary><span class="zp-fn-qno" aria-hidden="true">05</span><span class="zp-fn-q">I like your work, but I already have a composer. Any options?</span><span class="zp-fn-mark" aria-hidden="true"></span></summary>
-      <div class="zp-fn-a"><p>Yes. If you need additional support, whether for a single sequence, a key nightmare scene, or one dissonant section, don’t hesitate to reach out.</p></div>
+      <div class="zp-fn-a"><p>Yes. If you need additional support, whether for a single sequence, a key nightmare scene, or one dissonant section, write to me.</p></div>
     </details>
     <details class="zp-fn-item">
       <summary><span class="zp-fn-qno" aria-hidden="true">06</span><span class="zp-fn-q">How do you calculate your pricing or rates for a film score?</span><span class="zp-fn-mark" aria-hidden="true"></span></summary>
-      <div class="zp-fn-a"><p>Every score is quoted individually because no two productions share the same creative scale. There is no rigid, published retail rate card. Your written quotation is custom-built around your specific format, the exact minutes of music required, your timeline deadlines, and your stated budget allocation. We work transparently to align the musical scope with your project’s financial reality.</p></div>
+      <div class="zp-fn-a"><p>Every score is quoted individually because no two productions share the same creative scale. There is no rigid, published retail rate card. Your written quotation sets out your format, the exact minutes of music required, your deadlines, and the budget you have given me.</p></div>
     </details>
     <details class="zp-fn-item">
       <summary><span class="zp-fn-qno" aria-hidden="true">07</span><span class="zp-fn-q">Can you collaborate remotely with production teams in different time zones?</span><span class="zp-fn-mark" aria-hidden="true"></span></summary>
-      <div class="zp-fn-a"><p>Yes! My post-production workflow is optimized for remote, borderless collaboration. I routinely score independent projects, theatrical shorts, and interactive media properties for directors, showrunners, and producers across North America, Europe, and international festival circuits with zero logistical friction.</p></div>
+      <div class="zp-fn-a"><p>Yes. I work remotely with directors, producers and post teams across North America and Europe: shared reference files, frame-accurate review links, and calls scheduled to your time zone.</p></div>
     </details>
   </div>
   <div class="zp-fn-actions">${CTA('#contact', 'Start an inquiry', true)}${CTA('/faq', 'Read the full FAQ')}${CTA('/process', 'See the scoring process')}</div>
@@ -556,6 +565,10 @@ export function normalizeStaticCopy(html) {
     // Normalize the immediately previous contact-copy release as well as the
     // current table, so this one-time copy refresh remains rebuild-safe.
     .replace('Tell me about the film - and the deadline.', 'Project inquiries')
+    // The "Get my written quote" submit label was retired on 2026-12-20; an
+    // already-built snapshot has to be unwound before patching sees it, since
+    // the COPY table no longer carries a contact.submit pair.
+    .replace('Get my written quote', 'Send scoring inquiry')
     .replace('Only your name and email are required. Add a cut, a cue list or a deadline if you have them - the form prepares an email for you to review and send. No call, no commitment, no spam.', 'Please provide your name and email. Project details and deadlines are optional.');
   // Restore the generated contact subheading before reversing copy pairs. This
   // keeps future homepage rebuilds compatible with snapshots where the visible

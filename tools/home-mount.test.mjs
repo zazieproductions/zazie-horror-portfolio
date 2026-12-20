@@ -264,6 +264,45 @@ test('homepage copy stays concise in both render paths', () => {
   assert.ok(bundle.includes('children:"Bio"'));
 });
 
+test('the de-salesify pass keeps the fear-research copy and drops hooks, fake statistics and em dashes', () => {
+  const bundleName = /import\("\/(index-[0-9a-f]{8}\.js)"\)/.exec(html)?.[1];
+  assert.ok(bundleName);
+  const bundle = read(bundleName);
+
+  // Retired: the unsourced rejection statistic, the direct-response button
+  // labels and the em-dash construction.
+  for (const retired of [
+    '87% of independent psychological horror',
+    'within the first 600 seconds',
+    'Hear it in 30 original cues',
+    'Get my written quote',
+    'Quick&#8212;',
+    '&#8212;',
+  ]) {
+    assert.ok(!html.includes(retired), `retired hook/statistic stays absent from index.html: ${retired}`);
+    assert.ok(!bundle.includes(retired), `retired hook/statistic stays absent from the bundle: ${retired}`);
+  }
+  assert.ok(!html.includes('—') && !bundle.includes('—'), 'homepage copy ships without em dashes');
+
+  // Kept: the obsession question, the neurobiology study line, the
+  // Hereditary hum test, the acoustic-scar bridge and the FAQ itself.
+  for (const kept of [
+    'Why do certain frequencies make our bodies prepare to die?',
+    'neurobiology, weaponized sonic warfare, animal distress frequencies',
+    'auditory pareidolia',
+    'Hereditary',
+    'signature acoustic scar',
+    'What filmmakers ask before the first cue',
+    'no more than four feature engagements per year',
+  ]) {
+    assert.ok(html.includes(kept), `fear-research copy stays in index.html: ${kept}`);
+    assert.ok(bundle.includes(kept), `fear-research copy stays in the bundle: ${kept}`);
+  }
+  // The inquiry button keeps the React bundle's plain wording.
+  assert.ok(html.includes('Send scoring inquiry'), 'the inquiry button uses the plain shipped label');
+  assert.ok(bundle.includes('Send scoring inquiry'), 'the bundle renders the plain inquiry label');
+});
+
 test('objections FAQ (#zp-objections) answers the owner-supplied questions immediately before #contact in both render paths', () => {
   const bundleName = /import\("\/(index-[0-9a-f]{8}\.js)"\)/.exec(html)?.[1];
   assert.ok(bundleName);
@@ -300,7 +339,6 @@ test('objections FAQ (#zp-objections) answers the owner-supplied questions immed
     'Tell me the real number.',
     'actually be available for my timeline?',
     'no more than four feature engagements per year',
-    'three slots remain for Q4.',
     'answered personally within 72 hours',
     'What kinds of projects are you the best fit for?',
     'already have a composer',
@@ -321,6 +359,21 @@ test('objections FAQ (#zp-objections) answers the owner-supplied questions immed
   for (const heldBack of ['Q3/Q4', 'beginning.it', 'SAG-AFTRA', 'SAG-AFTRE', 'IATSE', 'union or non-union']) {
     assert.ok(!section.includes(heldBack) && !bundle.includes(heldBack),
       `held-back copy stays off the homepage: ${heldBack}`);
+  }
+
+  // De-salesify pass (2026-12-20): scarcity, funnel framing and stock agency
+  // phrasing stay out of both render paths.
+  for (const retired of [
+    'three slots remain for Q4',
+    'As of this writing',
+    'Before you commit',
+    'zero logistical friction',
+    'borderless collaboration',
+    'financial reality',
+    'custom-built',
+  ]) {
+    assert.ok(!section.includes(retired), `retired objections copy stays absent from the snapshot: ${retired}`);
+    assert.ok(!bundle.includes(retired), `retired objections copy stays absent from the bundle: ${retired}`);
   }
 });
 
@@ -376,9 +429,16 @@ test('selected emotional cues follow the acoustic scar copy in both homepage ren
   for (const [label, content] of [['static', html], ['bundle', bundle]]) {
     const start = content.indexOf(bridge);
     const selected = content.indexOf('zp-listening-title', start);
-    const originalCues = content.indexOf('Hear it in 30 original cues', selected);
-    assert.ok(start >= 0 && selected > start && originalCues > selected, `${label}: listening section follows bridge and precedes archive link`);
-    const section = content.slice(selected, originalCues);
+    assert.ok(start >= 0 && selected > start, `${label}: listening section follows the acoustic-scar bridge`);
+    // The direct-response button that used to close the section ("Hear it in
+    // 30 original cues") was retired on 2026-12-20: the archive itself is the
+    // next thing on the page.
+    assert.equal(content.indexOf('Hear it in 30 original cues'), -1, `${label}: retired archive CTA stays absent`);
+    // The archive block ends at its own footer line; the retired CTA that
+    // used to close the section is gone, so the footer marks the boundary.
+    const sectionEnd = content.indexOf('End of selection', selected);
+    assert.ok(sectionEnd > selected, `${label}: listening archive has its closing footer`);
+    const section = content.slice(selected, sectionEnd);
     assert.match(section, /Emotional <em>Index<\/em>/, `${label}: index has its chosen name`);
     assert.ok(section.includes('zp-index-scope') && section.includes('SIGNAL STUDY'), `${label}: terminal scope is present`);
     for (const phrase of ['waterphone', 'The Shining', 'Black Swan', 'Requiem for a Dream', 'Hannibal', 'claustrophobic', 'synth-driven', 'A24', 'sustained high intensity and forward momentum']) {
