@@ -2,6 +2,18 @@
 
 **Scope:** the edits in this deck are homepage-only (`/`). The separate `/services` and inquiry routes remain available.
 **Mode:** concise direct-response copy with clear positioning, credible proof, objection handling, and repeated CTAs.
+**Status (2026-12-20):** de-salesify pass on the two surviving funnel
+sections. The unsourced “87% … within the first 600 seconds” figure, the
+“Hear it in 30 original cues” button, the “Get my written quote” submit
+label, the “Before you commit” kicker, the “three slots remain for Q4”
+scarcity line and the stock agency phrasing in the pricing / remote answers
+are **retired** from both render paths; the obsession question, the
+neurobiology study sentence, the *Hereditary* hum test, the “acoustic scar”
+bridge and all seven FAQ questions are unchanged, and homepage copy now ships
+without em dashes. `tools/home-mount.test.mjs` guards the retired strings as
+absent. The sections below this note describe the earlier direct-response
+draft and are kept as history.
+
 **Status (2026-10-29):** the live homepage is generated from `home-src/build.mjs` + `home-src/conversion-copy.mjs`. In addition to the earlier removals, the homepage commissioning section and the “READY WHEN YOU ARE” closing section are now removed. The inquiry form remains at the bottom of the homepage; the separate contact page has been retired, and legacy `/contact` requests redirect to `/#contact`. The dedicated `/services` route remains. The hero leads with **“WE CORRUPT SILENCE TO SERVE THE FRAME.”** and the requested avant-garde scoring description; the Hollywood-score tagline is removed. Film samples are headed **Showreel**, and the music player section is headed **Original cues**. The funnel sections still live are Obsession and Objections.
 
 > The detailed commissioning and closing-section copy below documents an earlier draft; it is not rendered on the current homepage. The Objections section now links to the dedicated `/services` route instead of an in-page `#services` anchor.
@@ -121,6 +133,12 @@ stakes section is retired; its failure-mode cards are not active copy.
 | Primary CTA | Request a scoring quote | Get a free written quote |
 
 ### `#zp-obsession` — Opening manifesto (new section, 2026-10-27)
+
+> **Superseded 2026-12-20.** The section still opens the page, but the
+> jarring statistic, the closing CTA and the em dash are gone: the heading is
+> now the obsession question, and the study sentence, hum test and bridge
+> below are unchanged. Everything in this subsection is history.
+
 This is the page's new cold open, placed immediately after the hero. It gives
 the composer a genuinely distinctive voice and leads on a jarring statistic.
 Owner decisions: **verbatim** opening statistic and a **new section**. The stakes section was later removed.
@@ -337,9 +355,9 @@ wording (the invariants they guard are unchanged):
 
 ## 9. Recommended follow-ups (not implemented)
 
-1. **Keep the owner-supplied 87% hook verbatim.** It remains unsourced as
-   requested. Do not add citations, a science explainer, or an article unless
-   the owner asks for that work.
+1. ~~**Keep the owner-supplied 87% hook verbatim.**~~ **Retired 2026-12-20:**
+   the figure was unsourced and was removed at the owner's request along with
+   the rest of the direct-response packaging. Do not reintroduce it.
 2. **Collect real testimonials.** The FAQ explicitly avoids inventing them.
    Ask 3–5 past collaborators for a permissioned one-line quote + name/role;
    add them under `#zp-objections` with attribution. This is the single
