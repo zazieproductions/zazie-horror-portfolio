@@ -22,5 +22,5 @@
    `<video:video>` are intentionally omitted there rather than inventing an
    `uploadDate`.
 6. **Stale counts in older prose.** Pre-overhaul docs cited 19 hubs / 65 items /
-   32 cues / 84 URLs; verified current counts are 17 / 63 / 30 / 80 (74 sitemap
+   32 cues / 84 URLs; verified current counts are 17 / 63 / 30 / 80 (75 sitemap
    images, 4 dedicated watch-page videos).

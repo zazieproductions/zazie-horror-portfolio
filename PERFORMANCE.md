@@ -4,6 +4,37 @@ Date: 2026-09-25 · Branch: `arena/01a0d613-zazie-horror-portfolio`
 Scope: horror.zazieproductions.com (static prerendered React build on an edge host with `_headers`/`_redirects` semantics, i.e. Netlify/Cloudflare-Pages style).
 
 
+## Film sample added, Are You Real? (8 → 9 samples): 2026-12-22
+
+Owner request: add https://youtu.be/e5QN3SoPZPI to the videos on the site.
+
+Sources: the YouTube upload is "ARE YOU REAL? | Short Horror Film" on the South
+Bay LA Filmmakers channel, 4:08 long. IMDb (`tt43746773`) credits Zazie
+Kanwar-Torge as composer, which is the basis for the card's `Original Score`
+label. The alt text names no instruments because no source describes the score.
+
+The film is the ninth card in the homepage `#work` grid and in `/work#samples`.
+It has no `/work/<slug>` page, so the URL count stays at 80; the sitemap gains
+one image (74 → 75). `home-src/build.mjs` can now create a card for a film the
+original bundle never had: it appends the project to the React data and clones
+an existing prerendered card. The bundle hash moved `index-650f8624.js` →
+`index-1f483dea.js` and the service-worker cache `zazie-v61` → `zazie-v62`.
+
+Cover: `images/project-e5QN3SoPZPI.jpg` (1280×720, 63 KB, progressive, q88) is
+cropped from the film's IMDb poster, box `(0, 1110, 2025, 2249)` of the
+2025×3000 original. YouTube's thumbnail host was unreachable from the build
+sandbox. To use the thumbnail instead, replace that file and update the caption
+and alt text to match. That is simplest before this deploys. Afterwards it also
+needs a `CACHE_NAME` bump, and returning browsers can keep the old cover for up
+to 30 days.
+
+Tests: the three pinned values moved (two card counts, one cache name), and
+`tools/film-player.test.mjs` now checks that every prerendered card shows the
+same title, video, cover and alt text as its React entry. Chromium checks at
+1280px and 390px confirmed the card in the prerendered and React versions, the
+embed URL on play, and the close and switch controls. Playback itself was not
+checked, because the sandbox cannot reach YouTube.
+
 ## Cue 03 note rewrite (Variations on a Vanishing Body): 2026-10-30
 
 Owner request: the Cue 03 note in the homepage Emotional Index should describe

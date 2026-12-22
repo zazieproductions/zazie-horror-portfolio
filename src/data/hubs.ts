@@ -31,7 +31,7 @@ export const hubs: Hub[] = [
     // JSON-LD and sitemap reuse.
     title: "Experimental Psychological Horror Composer | Arthouse Film",
     description: `Experimental psychological horror film scores for indie and arthouse cinema by Zazie Kanwar-Torge. Bespoke work, quoted per project.`,
-    lastmod: "2026-10-27",
+    lastmod: "2026-12-22",
     images: [
       { loc: "https://horror.zazieproductions.com/images/hero-portrait.jpg", caption: "Portfolio portrait for Zazie Productions, a composer and sound-design studio working across screen and experimental media.", title: "Zazie Kanwar-Torge: Psychological Horror Composer - Dark Atmospheric Scores" },
       { loc: "https://horror.zazieproductions.com/images/headshot.jpg", caption: "Zazie Kanwar-Torge, composer and sound designer associated with Zazie Productions LLC.", title: "Zazie Kanwar-Torge headshot - horror film composer, Zazie Productions LLC" },
@@ -48,7 +48,7 @@ export const hubs: Hub[] = [
     ],
     // Google Video Search indexes a video only when it is the prominent primary
     // content of a dedicated watch page and appears in initial HTML without a
-    // click. The homepage is a multi-section portfolio whose eight film cards
+    // click. The homepage is a multi-section portfolio whose nine film cards
     // use click-to-load facades (<button data-video-card>), so <video:video>
     // entries belong exclusively on the dedicated /work/<slug> watch pages.
     videos: [],
@@ -58,7 +58,7 @@ export const hubs: Hub[] = [
     name: "Selected productions",
     title: "Horror Film Scoring Credits: Production Records",
     description: "Nine psychological horror and experimental production records with verified composer, co-composer and sound-design credits.",
-    lastmod: "2026-10-26",
+    lastmod: "2026-12-22",
     images: [
       { loc: "https://horror.zazieproductions.com/images/posters/expire-red-check-640.jpg", caption: "EXPIRE (2025) - IMDb credits Zazie Kanwar-Torge for sound design; other composers are listed separately.", title: "EXPIRE - Production Record and Sound-Design Credit" },
       { loc: "https://horror.zazieproductions.com/images/posters/unseen-640.jpg", caption: "UNSEEN feature; IMDb lists Steve Merlo as composer.", title: "UNSEEN - Feature Film Record" },
@@ -77,6 +77,7 @@ export const hubs: Hub[] = [
       { loc: "https://horror.zazieproductions.com/images/project-6qa3Uwj47fc.jpg", caption: "Still from Whispers In The Dark, horror short scored by Zazie Kanwar-Torge", title: "Whispers In The Dark - Film Still" },
       { loc: "https://horror.zazieproductions.com/images/project-UX2kv3G89Jw.jpg", caption: "Still from Phantom Requiem, gothic horror short scored by Zazie Kanwar-Torge", title: "Phantom Requiem - Film Still" },
       { loc: "https://horror.zazieproductions.com/images/eclipsed-cover-1280.jpg", caption: "Eclipsed film sample still - psychological thriller horror score by Zazie Kanwar-Torge", title: "Eclipsed - Psychological Thriller Film Sample" },
+      { loc: "https://horror.zazieproductions.com/images/project-e5QN3SoPZPI.jpg", caption: "Cover image from the Are You Real? poster, a psychological horror short scored by Zazie Kanwar-Torge", title: "Are You Real? - Psychological Horror Short" },
     ],
     videos: [],
   },

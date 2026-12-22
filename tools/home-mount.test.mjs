@@ -148,7 +148,7 @@ test('the biography sits before the compilations in the static page and the bund
   assert.ok(!html.includes('Film samples with the score in place.') && !bundle.includes('Film samples with the score in place.'), 'the film-samples explanatory copy is absent');
   const workSection = html.slice(html.indexOf('<section id="work"'), html.indexOf('</section>', html.indexOf('<section id="work"')) + '</section>'.length);
   const musicSection = html.slice(html.indexOf('<section id="showreel"'), html.indexOf('</section>', html.indexOf('<section id="showreel"')) + '</section>'.length);
-  assert.equal((workSection.match(/<article\b/g) || []).length, 8, 'all eight film samples remain');
+  assert.equal((workSection.match(/<article\b/g) || []).length, 9, 'all nine film samples remain');
   assert.ok(musicSection.includes('href="/reel#download"') && musicSection.includes('aria-label="Play"'), 'reel download and audio controls remain');
   assert.ok(html.includes('>Credits</h2>'), 'poster wall has the plain Credits heading');
   assert.ok(!html.includes('Proof of work') && !html.includes('Additional credits'), 'poster header lead is gone');

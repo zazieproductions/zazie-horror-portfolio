@@ -11,7 +11,7 @@
 
   <url>
     <loc>https://horror.zazieproductions.com/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image>
       <image:loc>https://horror.zazieproductions.com/images/hero-portrait.jpg</image:loc>
       <image:caption>Portfolio portrait for Zazie Productions, a composer and sound-design studio working across screen and experimental media.</image:caption>
@@ -76,7 +76,7 @@
 
   <url>
     <loc>https://horror.zazieproductions.com/work</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image>
       <image:loc>https://horror.zazieproductions.com/images/posters/expire-red-check-640.jpg</image:loc>
       <image:caption>EXPIRE (2025) - IMDb credits Zazie Kanwar-Torge for sound design; other composers are listed separately.</image:caption>
@@ -161,6 +161,11 @@
       <image:loc>https://horror.zazieproductions.com/images/eclipsed-cover-1280.jpg</image:loc>
       <image:caption>Eclipsed film sample still - psychological thriller horror score by Zazie Kanwar-Torge</image:caption>
       <image:title>Eclipsed - Psychological Thriller Film Sample</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://horror.zazieproductions.com/images/project-e5QN3SoPZPI.jpg</image:loc>
+      <image:caption>Cover image from the Are You Real? poster, a psychological horror short scored by Zazie Kanwar-Torge</image:caption>
+      <image:title>Are You Real? - Psychological Horror Short</image:title>
     </image:image>
   </url>
 
