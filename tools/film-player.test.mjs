@@ -300,9 +300,25 @@ test('film posters use native buttons and do not install custom keyboard interce
   assert.equal(poster.props.tabIndex, undefined);
   assert.equal(poster.props.onKeyDown, undefined);
   assert.equal(react.selected, undefined);
-  assert.equal((html.match(/<button type="button" aria-label="Play [^"]+ film sample" data-video-card/g) || []).length, 8);
+  assert.equal((html.match(/<button type="button" aria-label="Play [^"]+ film sample" data-video-card/g) || []).length, 9);
   assert.doesNotMatch(html, /role="button"|tabindex="0"/);
   assert.doesNotMatch(inline, /addEventListener\("keydown"/);
+});
+
+test('every prerendered film card shows the same film as its React entry', () => {
+  for (const project of projects) {
+    const card = new RegExp(`<article id="sample-${project.slug}"[\\s\\S]*?</article>`).exec(html)[0];
+    const attr = (name) => new RegExp(`\\b${name}="([^"]*)"`).exec(card)?.[1];
+    assert.equal(attr('data-title'), project.title);
+    assert.equal(attr('aria-label'), `Play ${project.title} film sample`);
+    assert.equal(attr('data-yt'), project.yt);
+    assert.equal(attr('data-drive'), project.drive);
+    assert.equal(attr('alt'), project.alt);
+    assert.ok(card.includes(`src="${project.thumb}"`), `${project.title}: cover`);
+    assert.ok(card.includes(`>${project.title}</h3>`), `${project.title}: heading`);
+    if (project.yt) assert.ok(card.includes(`href="https://www.youtube.com/watch?v=${project.yt}"`), `${project.title}: YouTube link`);
+    assert.ok(fs.existsSync(new URL(project.thumb.slice(1), root)), `${project.title}: cover file`);
+  }
 });
 
 test('all prerendered film captions provide an action slot and the duplicate Drive loader is gone', () => {

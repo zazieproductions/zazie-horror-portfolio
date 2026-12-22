@@ -76,7 +76,10 @@ const { homePosterClientData } = await import('../build/lib/home.js');
 
 // Film sample cards are video + title only: no music-description text or
 // permalink block underneath (removed 2026-10-25). Each entry carries its
-// semantic `sample-${slug}` anchor and genre-descriptive alt text.
+// semantic `sample-${slug}` anchor and genre-descriptive alt text. A film newer
+// than the pristine bundle also carries `added`: no card exists for it yet, so
+// the build creates one in both render paths. Its cover is
+// /images/project-<yt>.jpg.
 const FILM_SAMPLES_META = [
   {
     title: 'GOODBYE, BROTHER',
@@ -117,6 +120,12 @@ const FILM_SAMPLES_META = [
     title: 'Phantom Requiem',
     slug: 'phantom-requiem',
     alt: 'Phantom Requiem: Experimental art house horror score by Zazie Kanwar-Torge featuring electroacoustic synthesis and spectral sound design.',
+  },
+  {
+    title: 'Are You Real?',
+    slug: 'are-you-real',
+    alt: 'Are You Real? Psychological horror short scored by Zazie Kanwar-Torge: a hand in the dark holds a phone with a woman grinning on a video call.',
+    added: { role: 'Original Score', yt: 'e5QN3SoPZPI' },
   },
 ];
 
@@ -650,6 +659,10 @@ function patchBundle(orig) {
     const projEnd = out.indexOf('],images:{', projStart);
     if (projStart < 0 || projEnd < 0) throw new Error('bundle: It.projects block not found');
     let projSlice = out.slice(projStart, projEnd);
+    for (const { title, added } of FILM_SAMPLES_META) {
+      if (!added) continue;
+      projSlice += `,{title:${JSON.stringify(title)},role:${JSON.stringify(added.role)},yt:${JSON.stringify(added.yt)},thumb:"/images/project-${added.yt}.jpg"}`;
+    }
     for (const sample of FILM_SAMPLES_META) {
       const marker = `{title:${JSON.stringify(sample.title)},`;
       if (countOf(projSlice, marker) !== 1) throw new Error(`bundle: It.projects entry not found for ${sample.title}`);
@@ -818,6 +831,31 @@ function addCompilationsSection(source) {
 }
 
 /* ------------------------------------------------------ static copy patch */
+
+/**
+ * Prerendered card for a film the original snapshot never had. The markup is
+ * cloned from an existing YouTube card so it cannot drift from the rest of the
+ * grid. Any copy from an earlier build is replaced, so editing the
+ * FILM_SAMPLES_META entry is enough to update the card.
+ */
+function addFilmSampleCard(html, { title, slug, alt, added }) {
+  const cardPattern = (id) => new RegExp(`<article id="sample-${id}"[\\s\\S]*?</article>`);
+  const out = html.replace(cardPattern(slug), '');
+  const model = cardPattern('whispers-in-the-dark').exec(out)?.[0];
+  const sectionStart = out.indexOf('<section id="work"');
+  const lastCardEnd = out.lastIndexOf('</article>', out.indexOf('</section>', sectionStart));
+  if (!model || sectionStart < 0 || lastCardEnd < sectionStart) throw new Error('index.html: film sample grid not found');
+  const [, modelTitle] = /data-title="([^"]+)"/.exec(model);
+  const [, modelYt] = /data-yt="([^"]+)"/.exec(model);
+  const card = model
+    .replace(/id="sample-[^"]+"/, () => `id="sample-${slug}"`)
+    .replace(/(<img\b[^>]*?\balt=")[^"]*/, (_match, open) => `${open}${escapeStaticText(alt)}`)
+    .replace(/(lucide-clapperboard[\s\S]*?<\/svg>)[^<]*/, (_match, icon) => `${icon}${escapeStaticText(added.role)}`)
+    .replaceAll(modelTitle, () => escapeStaticText(title))
+    .replaceAll(modelYt, () => added.yt);
+  const insertAt = lastCardEnd + '</article>'.length;
+  return out.slice(0, insertAt) + card + out.slice(insertAt);
+}
 
 function patchStatic(html, tracks) {
   let out = normalizeStaticCopy(html);
@@ -997,7 +1035,14 @@ function patchStatic(html, tracks) {
     applied.push('added aria-label="Primary navigation" to header <nav>');
   }
 
-  // The 8 film sample <article> cards in #work keep id="sample-${slug}" but
+  for (const sample of FILM_SAMPLES_META) {
+    if (!sample.added) continue;
+    const next = addFilmSampleCard(out, sample);
+    if (next !== out) applied.push(`film sample ${sample.slug} added`);
+    out = next;
+  }
+
+  // The film sample <article> cards in #work keep id="sample-${slug}" but
   // carry no text block under the video: strip the former zp-sample-meta
   // (music description + permalink line) if an older snapshot still has it.
   // Idempotent — once the block is gone, nothing runs.

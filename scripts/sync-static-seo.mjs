@@ -64,7 +64,7 @@ const IMAGE_ALT_BY_SRC = new Map([
     '/images/laurels/golden-bloody-globes.png',
     'Golden Bloody Globes horror film festival laurel emblem',
   ],
-  // Film sample stills (8 screen samples)
+  // Film sample stills (9 screen samples)
   [
     '/images/project-HaVJP08j77U.jpg',
     'MIKE HAS A VISITOR: Sleep-paralysis psychological horror score by Zazie Kanwar-Torge featuring nerve-scraping strings and sub-audible room tone.',
@@ -96,6 +96,10 @@ const IMAGE_ALT_BY_SRC = new Map([
   [
     '/images/project-UX2kv3G89Jw.jpg',
     'Phantom Requiem: Experimental art house horror score by Zazie Kanwar-Torge featuring electroacoustic synthesis and spectral sound design.',
+  ],
+  [
+    '/images/project-e5QN3SoPZPI.jpg',
+    'Are You Real? Psychological horror short scored by Zazie Kanwar-Torge: a hand in the dark holds a phone with a woman grinning on a video call.',
   ],
   // Store eBay / hardware items (including TEA5767 thumbnail in store.html)
   [

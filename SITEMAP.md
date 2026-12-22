@@ -3,7 +3,7 @@
 **Sitemap:** [`sitemap.xml`](https://horror.zazieproductions.com/sitemap.xml)
 **Generator:** `scripts/generate-sitemap.mjs`, backed by the typed records in `src/data/`
 **Validator:** `node tools/check-sitemap.mjs`
-**Scope:** 80 canonical URLs — 17 hub URLs (home + 16) + 63 item URLs (9 productions, 30 cues, 24 catalogue entries). The current XML contains 74 image entries and 4 dedicated watch-page video entries.
+**Scope:** 80 canonical URLs — 17 hub URLs (home + 16) + 63 item URLs (9 productions, 30 cues, 24 catalogue entries). The current XML contains 75 image entries and 4 dedicated watch-page video entries.
 
 The sitemap describes the intended committed static tree. A successful local build is not evidence that the production host has deployed it; the live URL audit is run separately by GitHub Actions after a production deploy.
 

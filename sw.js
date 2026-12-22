@@ -145,7 +145,9 @@
 // v61: de-salesify the homepage copy (retired rejection statistic, direct
 // response buttons and the em-dash construction), which re-hashes
 // index-<hash>.js in the precache and rewrites the cached document.
-const CACHE_NAME = 'zazie-v61';
+// v62: add the Are You Real? film sample to the homepage grid, which re-hashes
+// index-<hash>.js and rewrites the cached document.
+const CACHE_NAME = 'zazie-v62';
 
 const PRECACHE_ASSETS = [
   '/',
@@ -154,7 +156,7 @@ const PRECACHE_ASSETS = [
   '/fonts/cormorant-garamond-latin-400-italic.woff2',
   '/fonts/inter-latin-wght-normal.woff2',
   '/index-3465aa44.css',
-  '/index-650f8624.js',
+  '/index-1f483dea.js',
   '/store-1e13177a.css',
   '/store-3fc01be0.js',
   '/legal-f4e3a5fb.css',
