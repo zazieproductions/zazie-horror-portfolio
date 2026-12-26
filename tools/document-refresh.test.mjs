@@ -4,13 +4,13 @@ import { test } from 'node:test';
 
 const read = (file) => fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 
-test('film samples start with Goodbye, Brother in both render paths', () => {
+test('film samples lead with Mike Has A Visitor, Goodbye, Brother and Are You Real? in both render paths', () => {
   const html = read('index.html');
   const bundle = read(/import\("\/(index-[0-9a-f]{8}\.js)"\)/.exec(html)[1]);
   const cards = [...html.matchAll(/<article id="sample-([^\"]+)"/g)].map((m) => m[1]);
   const projects = /projects:\[([\s\S]*?)\],images:/.exec(bundle)[1];
   const slugs = [...projects.matchAll(/slug:"([^\"]+)"/g)].map((m) => m[1]);
-  assert.equal(cards[0], 'goodbye-brother');
+  assert.deepEqual(cards.slice(0, 3), ['mike-has-a-visitor', 'goodbye-brother', 'are-you-real']);
   assert.deepEqual(slugs, cards);
 });
 
