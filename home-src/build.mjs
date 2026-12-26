@@ -80,21 +80,32 @@ const { homePosterClientData } = await import('../build/lib/home.js');
 // than the pristine bundle also carries `added`: no card exists for it yet, so
 // the build creates one in both render paths. Its cover is
 // /images/project-<yt>.jpg.
+//
+// Array order is the published order of the homepage film samples: the build
+// sorts the hydrated project array and the prerendered cards to match it
+// (owner-requested running order, 2026-12-26: Mike Has A Visitor, GOODBYE,
+// BROTHER, then Are You Real?).
 const FILM_SAMPLES_META = [
+  {
+    title: 'Mike Has A Visitor',
+    slug: 'mike-has-a-visitor',
+    alt: 'Mike Has A Visitor: Sleep-paralysis psychological horror score by Zazie Kanwar-Torge featuring nerve-scraping strings and sub-audible room tone.',
+  },
   {
     title: 'GOODBYE, BROTHER',
     slug: 'goodbye-brother',
     alt: 'GOODBYE, BROTHER: Psychological drama-horror score by Zazie Kanwar-Torge featuring intimate chamber strings and somber harmonic decay.',
   },
   {
+    title: 'Are You Real?',
+    slug: 'are-you-real',
+    alt: 'Are You Real? Psychological horror short scored by Zazie Kanwar-Torge: a hand in the dark holds a phone with a woman grinning on a video call.',
+    added: { role: 'Original Score', yt: 'e5QN3SoPZPI' },
+  },
+  {
     title: 'Eclipsed',
     slug: 'eclipsed',
     alt: 'Eclipsed: Surrealist body horror score by Zazie Kanwar-Torge featuring dissonant bowed metal and experimental synthesis.',
-  },
-  {
-    title: 'Mike Has A Visitor',
-    slug: 'mike-has-a-visitor',
-    alt: 'Mike Has A Visitor: Sleep-paralysis psychological horror score by Zazie Kanwar-Torge featuring nerve-scraping strings and sub-audible room tone.',
   },
   {
     title: 'Home Intruder',
@@ -120,12 +131,6 @@ const FILM_SAMPLES_META = [
     title: 'Phantom Requiem',
     slug: 'phantom-requiem',
     alt: 'Phantom Requiem: Experimental art house horror score by Zazie Kanwar-Torge featuring electroacoustic synthesis and spectral sound design.',
-  },
-  {
-    title: 'Are You Real?',
-    slug: 'are-you-real',
-    alt: 'Are You Real? Psychological horror short scored by Zazie Kanwar-Torge: a hand in the dark holds a phone with a woman grinning on a video call.',
-    added: { role: 'Original Score', yt: 'e5QN3SoPZPI' },
   },
 ];
 
@@ -672,9 +677,19 @@ function patchBundle(orig) {
       );
     }
     const entries = projSlice.slice('projects:['.length).split('},{').map((entry) => `{${entry.replace(/^\{/, '').replace(/\}$/, '')}}`);
-    const firstFilm = entries.findIndex((entry) => entry.includes('slug:"goodbye-brother"'));
-    if (firstFilm < 0) throw new Error('bundle: Goodbye, Brother not found');
-    [entries[0], entries[firstFilm]] = [entries[firstFilm], entries[0]];
+    // FILM_SAMPLES_META is the single source of truth for the public running
+    // order: sort the hydrated array to match it instead of pinning one film
+    // first, so a reorder in one place moves both render paths.
+    const slugOf = (entry) => /slug:"([^"]+)"/.exec(entry)?.[1];
+    const rank = new Map(FILM_SAMPLES_META.map((sample, index) => [sample.slug, index]));
+    for (const entry of entries) {
+      const slug = slugOf(entry);
+      if (!slug || !rank.has(slug)) throw new Error(`bundle: film sample without a FILM_SAMPLES_META slug (${entry.slice(0, 40)})`);
+    }
+    if (entries.length !== FILM_SAMPLES_META.length) {
+      throw new Error(`bundle: ${entries.length} film samples rendered for ${FILM_SAMPLES_META.length} FILM_SAMPLES_META entries`);
+    }
+    entries.sort((a, b) => rank.get(slugOf(a)) - rank.get(slugOf(b)));
     projSlice = `projects:[${entries.join(',')}`;
     out = out.slice(0, projStart) + projSlice + out.slice(projEnd);
   }
@@ -1067,15 +1082,38 @@ function patchStatic(html, tracks) {
     }
   }
 
-  // Keep the initial HTML film order in sync with the hydrated project array.
+  // Keep the initial HTML film order in sync with the hydrated project array:
+  // both follow FILM_SAMPLES_META. The cards are contiguous children of the
+  // #work grid, so the whole run is rewritten in the target order at once.
   {
-    const film = /<article id="sample-goodbye-brother"[\s\S]*?<\/article>/.exec(out);
-    const first = /<article id="sample-[^"]+"/.exec(out.slice(out.indexOf('<section id="work"')));
-    if (!film || !first) throw new Error('index.html: film order anchors missing');
-    const firstAt = out.indexOf('<section id="work"') + first.index;
-    if (film.index !== firstAt) {
-      out = out.slice(0, film.index) + out.slice(film.index + film[0].length);
-      out = out.slice(0, firstAt) + film[0] + out.slice(firstAt);
+    const workStart = out.indexOf('<section id="work"');
+    if (workStart < 0) throw new Error('index.html: #work film grid not found');
+    const sectionEnd = out.indexOf('</section>', workStart);
+    const cards = [];
+    const cardPattern = /<article id="sample-([^"]+)"[\s\S]*?<\/article>/g;
+    cardPattern.lastIndex = workStart;
+    for (let match = cardPattern.exec(out); match && match.index < sectionEnd; match = cardPattern.exec(out)) {
+      cards.push(match);
+    }
+    if (cards.length !== FILM_SAMPLES_META.length) {
+      throw new Error(`index.html: ${cards.length} film cards for ${FILM_SAMPLES_META.length} FILM_SAMPLES_META entries`);
+    }
+    const bySlug = new Map(cards.map((card) => [card[1], card[0]]));
+    const blockStart = cards[0].index;
+    const lastCard = cards[cards.length - 1];
+    const blockEnd = lastCard.index + lastCard[0].length;
+    const current = out.slice(blockStart, blockEnd);
+    if (current !== cards.map((card) => card[0]).join('')) {
+      throw new Error('index.html: film sample cards are no longer contiguous; reorder script needs review');
+    }
+    const wanted = FILM_SAMPLES_META.map((sample) => {
+      const card = bySlug.get(sample.slug);
+      if (!card) throw new Error(`index.html: film card missing for ${sample.slug}`);
+      return card;
+    }).join('');
+    if (current !== wanted) {
+      out = out.slice(0, blockStart) + wanted + out.slice(blockEnd);
+      applied.push('film samples reordered to FILM_SAMPLES_META order');
     }
   }
 

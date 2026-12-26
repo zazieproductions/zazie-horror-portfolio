@@ -31,7 +31,10 @@ A film sample is a playable card, not a production record: it has no
    sample covers are self-hosted, so do not link YouTube's thumbnail.
 3. Add an entry with `added: { role, yt }` to `FILM_SAMPLES_META` in
    `home-src/build.mjs`. The build creates the card in both homepage render
-   paths, in array order after the original eight.
+   paths. **Array order is the published order** of the homepage film grid: the
+   build sorts both render paths (hydrated project array and prerendered cards)
+   to match the meta array, so reordering entries reorders the page. Current
+   running order starts Mike Has A Visitor, GOODBYE, BROTHER, Are You Real?.
 4. Add the matching card to `#samples` in `work/index.html`.
 5. Add the cover to the alt map in `scripts/sync-static-seo.mjs`, with the same
    alt text, and to the `/work` image list in `src/data/hubs.ts`. Update
