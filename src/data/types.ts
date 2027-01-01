@@ -105,6 +105,8 @@ export interface Production {
   links: ItemLink[];
   /** Independent showreel cues offered as adjacent listening, never as placements. */
   relatedCueSlugs: string[];
+  /** Verified Wikidata item for this work, rendered as a visible link and schema.org sameAs. */
+  wikidataUrl?: string;
   updatedAt: string;
 }
 
@@ -163,6 +165,8 @@ export interface Release {
   relatedCueSlugs: string[];
   /** Explains why an external listing is deliberately not linked, if applicable. */
   linkNote?: string;
+  /** Verified Wikidata item for this release, rendered as a visible link and schema.org sameAs. */
+  wikidataUrl?: string;
   updatedAt: string;
 }
 

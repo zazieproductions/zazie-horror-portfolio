@@ -181,6 +181,7 @@ export interface ValidationIssue {
 }
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const WIKIDATA_ITEM_RE = /^https:\/\/www\.wikidata\.org\/wiki\/Q[1-9]\d*$/;
 
 function isRealDate(value: string): boolean {
   if (!DATE_RE.test(value)) return false;
@@ -255,6 +256,9 @@ export function validateRoutes(): ValidationIssue[] {
     for (const cueSlug of production.relatedCueSlugs) {
       if (!cueBySlug.has(cueSlug)) issues.push({ where, message: `relatedCueSlugs references unknown cue ${cueSlug}` });
     }
+    if (production.wikidataUrl && !WIKIDATA_ITEM_RE.test(production.wikidataUrl)) {
+      issues.push({ where, message: `wikidataUrl "${production.wikidataUrl}" is not a canonical Wikidata item URL` });
+    }
     for (const link of production.links) {
       try {
         const parsed = new URL(link.href, 'https://horror.zazieproductions.com');
@@ -295,6 +299,9 @@ export function validateRoutes(): ValidationIssue[] {
     if (!release.facts.length) issues.push({ where, message: 'needs at least one verified catalogue fact' });
     if (!isRealDate(release.updatedAt)) issues.push({ where, message: `updatedAt "${release.updatedAt}" is not a real date` });
     if (release.releaseDate && !isRealDate(release.releaseDate)) issues.push({ where, message: `releaseDate "${release.releaseDate}" is not a real date` });
+    if (release.wikidataUrl && !WIKIDATA_ITEM_RE.test(release.wikidataUrl)) {
+      issues.push({ where, message: `wikidataUrl "${release.wikidataUrl}" is not a canonical Wikidata item URL` });
+    }
     if (release.listingUrl) {
       try {
         if (new URL(release.listingUrl).protocol !== 'https:') issues.push({ where, message: 'listingUrl must use https' });

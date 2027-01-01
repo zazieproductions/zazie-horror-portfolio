@@ -25,3 +25,24 @@ test('verified composer credits connect to the shared person entity', () => {
   assert.ok(series.musicBy.some((person) => person['@id'] === 'https://horror.zazieproductions.com/#person'));
   assert.match(page('index.html'), /<meta name="color-scheme" content="dark"/);
 });
+
+
+test('matched work and release pages expose their Wikidata item and sameAs', () => {
+  const cases = [
+    ['work/phantom-requiem.html', '#work', 'Q143134113'],
+    ['store/vermiform.html', '#product', 'Q143134255'],
+    ['store/spectral-ode-to-synesthesia.html', '#product', 'Q143134261'],
+  ];
+  for (const [file, fragment, qid] of cases) {
+    const html = page(file);
+    const url = `https://www.wikidata.org/wiki/${qid}`;
+    const node = graph(html).find((item) => typeof item['@id'] === 'string' && item['@id'].endsWith(fragment));
+    assert.ok(node, `${file}: missing ${fragment} node`);
+    assert.equal(node.sameAs, url, `${file}: JSON-LD sameAs does not point to ${qid}`);
+    assert.ok(html.includes(`<a href="${url}" target="_blank" rel="noopener noreferrer">${qid} on Wikidata</a>`),
+      `${file}: visible Wikidata link is missing`);
+  }
+  const unmatched = graph(page('store/constrained-capacity.html'))
+    .find((item) => typeof item['@id'] === 'string' && item['@id'].endsWith('#product'));
+  assert.equal(unmatched.sameAs, undefined, 'release without a matching Wikidata item must not get a guessed sameAs');
+});

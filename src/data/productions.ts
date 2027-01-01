@@ -173,6 +173,7 @@ interface ProductionFacts {
   sample?: VideoSample;
   links: ItemLink[];
   relatedCueSlugs: string[];
+  wikidataUrl?: string;
   updatedAt?: string;
 }
 
@@ -207,6 +208,7 @@ function entry(
     ...(facts.sample ? { sample: facts.sample } : {}),
     links: facts.links,
     relatedCueSlugs: facts.relatedCueSlugs,
+    ...(facts.wikidataUrl ? { wikidataUrl: facts.wikidataUrl } : {}),
     updatedAt: facts.updatedAt ?? defaultUpdatedAt,
   };
 }
@@ -312,6 +314,7 @@ export const productions: Production[] = [
     runtimeSeconds: 293,
     credits: [credit('Creator', 'Zazie Productions')],
     sample: SAMPLES.phantomRequiem,
+    wikidataUrl: 'https://www.wikidata.org/wiki/Q143134113',
     links: [
       extLink('Watch Phantom Requiem on YouTube', 'https://www.youtube.com/watch?v=UX2kv3G89Jw', 'youtube'),
       extLink('Read David Finkelstein review in Lake Ivan Film Journal', 'https://lakeivan.substack.com/p/spinning-in-the-wildness-phantom', 'press'),

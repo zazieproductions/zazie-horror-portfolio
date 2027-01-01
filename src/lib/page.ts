@@ -206,6 +206,12 @@ function linkList(links: Array<{ label: string; href: string; external: boolean 
     : `<a href="${esc(link.href)}">${esc(link.label)}</a>`).join(' · ');
 }
 
+function wikidataItemLink(url: string): string {
+  const qid = url.split('/').pop() ?? '';
+  const label = qid ? `${qid} on Wikidata` : 'Wikidata item';
+  return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+}
+
 function cueLinkList(slugs: string[]): string {
   const linked = slugs.map((slug) => cueBySlug.get(slug)).filter((cue): cue is Cue => Boolean(cue));
   if (!linked.length) return 'No specific showreel link is listed.';
@@ -258,6 +264,7 @@ function productionMeta(production: Production, item: ItemRoute): MetaSections {
     ['Project archive', '<a href="/work">Selected productions</a>'],
     ['Adjacent showreel cues', cueLinkList(production.relatedCueSlugs)],
     ...(production.links.length ? [['Project references', linkList(production.links)] as [string, string]] : []),
+    ...(production.wikidataUrl ? [['Wikidata item', wikidataItemLink(production.wikidataUrl)] as [string, string]] : []),
     updatedRow(item),
   ];
 
@@ -386,6 +393,7 @@ function releaseMeta(release: Release, item: ItemRoute): MetaSections {
     ...(release.durationSeconds ? [['Runtime', esc(displayDuration(release.durationSeconds))] as [string, string]] : []),
     ...release.facts.map((fact): [string, string] => [esc(fact.label), esc(fact.value)]),
     ...(release.listingUrl ? [['Source listing', `<a href="${esc(release.listingUrl)}" target="_blank" rel="noopener noreferrer">Open the ${esc(release.platform)} listing</a>`] as [string, string]] : []),
+    ...(release.wikidataUrl ? [['Wikidata item', wikidataItemLink(release.wikidataUrl)] as [string, string]] : []),
     updatedRow(item),
   ];
 
