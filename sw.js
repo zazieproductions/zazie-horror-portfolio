@@ -149,7 +149,9 @@
 // index-<hash>.js and rewrites the cached document.
 // v63: reorder the homepage film samples to lead with Mike Has A Visitor,
 // GOODBYE, BROTHER and Are You Real?; the precached bundle and document move.
-const CACHE_NAME = 'zazie-v63';
+// v64: link the homepage identity graph to Wikidata Q143133826; the precached
+// document changes with the new rel=me head link and JSON-LD sameAs entry.
+const CACHE_NAME = 'zazie-v64';
 
 const PRECACHE_ASSETS = [
   '/',
