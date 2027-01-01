@@ -13,7 +13,7 @@ import {
   oneLine,
   url,
 } from '../data/site.js';
-import { deepLinkGenres } from '../data/entities.js';
+import { WIKIDATA_ITEM_URL, deepLinkGenres } from '../data/entities.js';
 import { stripMarkup } from '../data/routes.js';
 import type { Cue, Image, Json, Production, Release, VideoSample } from '../data/types.js';
 
@@ -75,6 +75,7 @@ export function seoBlock(head: PageHead): string {
     `<meta name="description" content="${description}"/>`,
     '<meta name="color-scheme" content="dark"/>',
     `<link rel="canonical" href="${canonical}"/>`,
+    `<link rel="me" href="${WIKIDATA_ITEM_URL}"/>`,
     `<link rel="alternate" type="text/plain" href="${SITE_ORIGIN}/llms.txt" title="LLMs.txt summary"/>`,
     `<meta name="robots" content="${escapeHtml(head.robots)}"/>`,
     `<meta name="author" content="${escapeHtml(AUTHOR_NAME)}"/>`,

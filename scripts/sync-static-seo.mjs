@@ -172,9 +172,11 @@ function upgradeJsonLdNode(node, relFile) {
     node.url = person.url;
     node.jobTitle = person.jobTitle;
     node.description = person.description;
+    node.sameAs = person.sameAs;
     node.knowsAbout = KNOWS_ABOUT_ENTITIES;
   } else if (type === 'Organization' && (id.endsWith('#org') || id.endsWith('#organization'))) {
     node.description = organization.description;
+    node.sameAs = organization.sameAs;
     node.knowsAbout = KNOWS_ABOUT_ENTITIES;
   } else if (type === 'WebSite' && id.endsWith('#website')) {
     node.name = website.name;

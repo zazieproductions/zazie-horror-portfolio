@@ -2,7 +2,10 @@
 
 import { AUTHOR_NAME, ORG_ID, PERSON_ID, SITE_NAME, SITE_ORIGIN, WEBSITE_ID } from './site.js';
 
+export const WIKIDATA_ITEM_URL = 'https://www.wikidata.org/wiki/Q143133826';
+
 export const VERIFIED_SAME_AS = [
+  WIKIDATA_ITEM_URL,
   'https://www.imdb.com/name/nm17333332/',
   'https://soundbetter.com/profiles/614805-zazie-productions',
   'https://filmfreeway.com/ZazieProductions',
@@ -347,6 +350,7 @@ export const organization = {
     availableLanguage: ['en'],
   },
   sameAs: [
+    WIKIDATA_ITEM_URL,
     'https://www.imdb.com/name/nm17333332/',
     'https://soundbetter.com/profiles/614805-zazie-productions',
     'https://filmfreeway.com/ZazieProductions',
