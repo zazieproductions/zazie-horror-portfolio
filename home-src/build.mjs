@@ -233,6 +233,18 @@ const PAIRS = [
   // homepage biography section instead of a standalone page.
   ['["/composer","Composer biography"]', '["#about","Composer biography"]', BUNDLE],
   ['<a href="/composer" class="text-[10px] uppercase tracking-[0.25em] text-mist transition-colors hover:text-blood">Composer biography</a>', '<a href="#about" class="text-[10px] uppercase tracking-[0.25em] text-mist transition-colors hover:text-blood">Composer biography</a>', HTML],
+  // Keep the visible homepage footer aligned with the shared footer partial:
+  // expose the Wikidata identity item alongside the other official profiles.
+  [
+    'links:{bandcamp:"https://zazieproductions.bandcamp.com",imdb:"https://www.imdb.com/name/nm17333332",spotify:',
+    'links:{bandcamp:"https://zazieproductions.bandcamp.com",imdb:"https://www.imdb.com/name/nm17333332",wikidata:"https://www.wikidata.org/wiki/Q143133826",spotify:',
+    BUNDLE,
+  ],
+  [
+    '<a href="https://www.imdb.com/name/nm17333332" target="_blank" rel="noopener noreferrer" class="text-[10px] uppercase tracking-[0.25em] text-mist transition-colors hover:text-blood">imdb</a><a href="https://open.spotify.com',
+    '<a href="https://www.imdb.com/name/nm17333332" target="_blank" rel="noopener noreferrer" class="text-[10px] uppercase tracking-[0.25em] text-mist transition-colors hover:text-blood">imdb</a><a href="https://www.wikidata.org/wiki/Q143133826" target="_blank" rel="noopener noreferrer" class="text-[10px] uppercase tracking-[0.25em] text-mist transition-colors hover:text-blood">wikidata</a><a href="https://open.spotify.com',
+    HTML,
+  ],
   // Keep a direct, 44px quote action visible on phones; the full section menu
   // remains available beside it. aria-expanded follows the React menu state.
   [']}),u.jsx("button",{className:"border border-white/10 p-2.5 text-bone transition-colors hover:border-blood/50 xl:hidden",onClick:()=>r(e=>!e),"aria-label":n?"Close menu":"Open menu",', ']}),u.jsx("a",{href:"#contact",className:"zp-mobile-quote",children:"Get a quote"}),u.jsx("button",{type:"button",className:"zp-menu-button xl:hidden",onClick:()=>r(e=>!e),"aria-expanded":n,"aria-controls":"mobile-navigation","aria-label":n?"Close menu":"Open menu",', BUNDLE],

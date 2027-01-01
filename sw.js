@@ -151,7 +151,9 @@
 // GOODBYE, BROTHER and Are You Real?; the precached bundle and document move.
 // v64: link the homepage identity graph to Wikidata Q143133826; the precached
 // document changes with the new rel=me head link and JSON-LD sameAs entry.
-const CACHE_NAME = 'zazie-v64';
+// v65: expose the Wikidata link in the visible homepage footer too; the
+// precached bundle and document move together.
+const CACHE_NAME = 'zazie-v65';
 
 const PRECACHE_ASSETS = [
   '/',
@@ -160,7 +162,7 @@ const PRECACHE_ASSETS = [
   '/fonts/cormorant-garamond-latin-400-italic.woff2',
   '/fonts/inter-latin-wght-normal.woff2',
   '/index-3465aa44.css',
-  '/index-3780a2ff.js',
+  '/index-da98385e.js',
   '/store-1e13177a.css',
   '/store-3fc01be0.js',
   '/legal-f4e3a5fb.css',
